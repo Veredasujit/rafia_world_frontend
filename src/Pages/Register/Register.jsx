@@ -1,44 +1,83 @@
-import React from 'react';
-import Navigation from '/B2B/Raffia World/B2bRaffiaWorld/src/Home/Navigation/Navigation';
-import Footer from '/B2B/Raffia World/B2bRaffiaWorld/src/Footer/Footer';
+import React from "react";
+import Navigation from "/B2B/Raffia World/B2bRaffiaWorld/src/Home/Navigation/Navigation";
+import Footer from "/B2B/Raffia World/B2bRaffiaWorld/src/Footer/Footer";
 
 const Register = () => {
   return (
     <>
-    <Navigation/>
+      <Navigation />
 
-    <div className='w-4/5 mx-auto  m-10 p-2 space-y-16 text-center' >
+      <div className="min-h-screen px-4 py-10">
+        <div className="w-full max-w-3xl mx-auto space-y-12 text-center">
+          
+          {/* Title */}
+          <h1 className="text-2xl sm:text-3xl font-semibold">
+            Registration
+          </h1>
 
-        <h1 className='text-3xl font-semibold text-center'>Registration</h1>
+          {/* Form */}
+          <div className="flex flex-col gap-4">
+            <input
+              type="text"
+              placeholder="Company Name"
+              className="h-12 sm:h-14 px-4 shadow-sm shadow-gray-500 rounded-sm outline-none"
+            />
+            <input
+              type="text"
+              placeholder="Nature of Company"
+              className="h-12 sm:h-14 px-4 shadow-sm shadow-gray-500 rounded-sm outline-none"
+            />
+            <input
+              type="text"
+              placeholder="Address"
+              className="h-12 sm:h-14 px-4 shadow-sm shadow-gray-500 rounded-sm outline-none"
+            />
 
-        <div className='flex flex-col gap-3 w-1/2 mx-auto'>
-            <input type="text" placeholder='Company Name' className='h-14 p-5 shadow-sm shadow-gray-500 rounded-sm' />
-            <input type="text" placeholder='Nature of Company' className='h-14 p-5 shadow-sm shadow-gray-500 rounded-sm' />
-            <input type="text" placeholder='Address' className='h-14 p-5  shadow-sm shadow-gray-500 rounded-sm'/>
-            <div className='flex justify-between gap-2'>
-                <input type="text" placeholder='pincode' className='h-14 p-5 w-1/3  shadow-sm shadow-gray-500 rounded-sm'/>
-                <input type="text" placeholder='city' className='h-14 p-5 w-1/3 shadow-sm shadow-gray-500 rounded-sm'/>
-                <input type="text" placeholder='state' className='h-14 p-5 w-1/3 shadow-sm shadow-gray-500 rounded-sm'/>
+            {/* Pincode / City / State */}
+            <div className="flex flex-col sm:flex-row gap-3">
+              <input
+                type="text"
+                placeholder="Pincode"
+                className="h-12 sm:h-14 px-4 w-full shadow-sm shadow-gray-500 rounded-sm outline-none"
+              />
+              <input
+                type="text"
+                placeholder="City"
+                className="h-12 sm:h-14 px-4 w-full shadow-sm shadow-gray-500 rounded-sm outline-none"
+              />
+              <input
+                type="text"
+                placeholder="State"
+                className="h-12 sm:h-14 px-4 w-full shadow-sm shadow-gray-500 rounded-sm outline-none"
+              />
             </div>
 
-            <div className='relative'>
-                <input type="text" placeholder='Email' className='h-14 p-5 w-full  shadow-sm shadow-gray-500 rounded-sm'/>
-                <button className='absolute right-5 top-2 font-bold p-2'>Verify</button>
+            {/* Email with Verify */}
+            <div className="relative">
+              <input
+                type="email"
+                placeholder="Email"
+                className="h-12 sm:h-14 px-4 w-full shadow-sm shadow-gray-500 rounded-sm outline-none pr-24"
+              />
+              <button className="absolute right-2 top-1/2 -translate-y-1/2 font-semibold text-sm sm:text-base px-3 py-1 hover:underline">
+                Verify
+              </button>
             </div>
-           
+          </div>
+
+          {/* Submit Button */}
+          <div className="flex justify-center">
+            <button className="w-full sm:w-1/3 h-12 sm:h-14 bg-black text-white text-lg hover:bg-gray-800 transition">
+              Register
+            </button>
+          </div>
+
         </div>
+      </div>
 
-        <div className='flex  justify-center'>
-        <button className='bg-black text-white w-1/5 h-16 text-lg p-2'>Register</button>
-        </div>
-
-       
-
-    </div>
-
-    <Footer/>
+      <Footer />
     </>
-  )
-}
+  );
+};
 
-export default Register
+export default Register;

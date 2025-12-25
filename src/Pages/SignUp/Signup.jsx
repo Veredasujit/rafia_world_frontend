@@ -1,99 +1,101 @@
 import { Link } from "react-router-dom";
-const Signup = () => {
 
-  const handleSubmit = () => {
-    console.log("submited");
-  }
+const Signup = () => {
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    console.log("submitted");
+  };
+
   return (
     <form onSubmit={handleSubmit}>
-      <div className="w-3/5 mx-auto  m-10 p-2 space-y-20 text-center">
-        <h1 className="text-3xl font-semibold text-center">Sign Up</h1>
-
-        <div className="flex flex-col gap-3 w-1/2 mx-auto">
-          <input
-            type="text"
-            placeholder="First Name"
-            className="h-14 p-5 shadow-sm shadow-gray-400 rounded-sm"
-            required
-          />
-          <input
-            type="text"
-            placeholder="Last Name"
-            className="h-14 p-5 shadow-sm shadow-gray-400 rounded-sm"
-            required
-          />
-          <input
-            type="email"
-            placeholder="Email"
-            className="h-14 p-5 shadow-sm shadow-gray-400 rounded-sm"
-            required
-          />
-          <input
-            type="text"
-            placeholder="Contact Number"
-            className="h-14 p-5 shadow-sm shadow-gray-400 rounded-sm"
-            required
-          />
-          <input
-            type="password"
-            placeholder="Password"
-            className="h-14 p-5  shadow-sm shadow-gray-400 rounded-sm"
-            required
-          />
-          <div className="mt-1 font-semibold flex justify-between">
-            <span>Sign in as :</span>
-
-            <div className="flex items-center">
-              <input
-                type="radio"
-                id="buyer"
-                name="userType"
-                value="buyer"
-                className="w-10 h-5"
-                required
-              />
-              <label htmlFor="buyer">Buyer</label>
-            </div>
-
-            <div className="flex items-center">
-              <input
-                type="radio"
-                id="seller"
-                name="userType"
-                value="seller"
-                className="w-10 h-5"
-                required
-              />
-              <label htmlFor="seller">Seller</label>
-            </div>
-
-            <div className="flex items-center">
-              <input
-                type="radio"
-                id="both"
-                name="userType"
-                value="both"
-                className="w-10 h-5"
-                required
-              />
-              <label htmlFor="both">Both</label>
-            </div>
-          </div>
-          <p className="mt-5 text-sm">
-            Already have an account ?{" "}
-            <span className="font-bold cursor-pointer">
-              <Link to="/login">Login</Link>
-            </span>
-          </p>
-        </div>
-
-        <div className="flex  justify-center gap-20">
-          <button className="ring-1 ring-black w-1/5 h-12 text-lg p-2">
-            Cancel
-          </button>
-          <button className="bg-black text-white w-1/5 h-12 text-lg p-2" >
+      <div className="min-h-screen flex items-center justify-center px-4">
+        <div className="w-full max-w-2xl space-y-10 text-center">
+          
+          {/* Title */}
+          <h1 className="text-2xl sm:text-3xl font-semibold">
             Sign Up
-          </button>
+          </h1>
+
+          {/* Form Fields */}
+          <div className="flex flex-col gap-4">
+            <input
+              type="text"
+              placeholder="First Name"
+              className="h-12 sm:h-14 px-4 shadow-sm shadow-gray-400 rounded-sm outline-none"
+              required
+            />
+            <input
+              type="text"
+              placeholder="Last Name"
+              className="h-12 sm:h-14 px-4 shadow-sm shadow-gray-400 rounded-sm outline-none"
+              required
+            />
+            <input
+              type="email"
+              placeholder="Email"
+              className="h-12 sm:h-14 px-4 shadow-sm shadow-gray-400 rounded-sm outline-none"
+              required
+            />
+            <input
+              type="text"
+              placeholder="Contact Number"
+              className="h-12 sm:h-14 px-4 shadow-sm shadow-gray-400 rounded-sm outline-none"
+              required
+            />
+            <input
+              type="password"
+              placeholder="Password"
+              className="h-12 sm:h-14 px-4 shadow-sm shadow-gray-400 rounded-sm outline-none"
+              required
+            />
+
+            {/* User Type */}
+            <div className="mt-2 font-semibold text-sm sm:text-base">
+              <p className="mb-2">Sign in as :</p>
+
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <label className="flex items-center gap-2 cursor-pointer">
+                  <input type="radio" name="userType" value="buyer" required />
+                  Buyer
+                </label>
+
+                <label className="flex items-center gap-2 cursor-pointer">
+                  <input type="radio" name="userType" value="seller" required />
+                  Seller
+                </label>
+
+                <label className="flex items-center gap-2 cursor-pointer">
+                  <input type="radio" name="userType" value="both" required />
+                  Both
+                </label>
+              </div>
+            </div>
+
+            {/* Login Link */}
+            <p className="text-sm mt-4">
+              Already have an account?{" "}
+              <Link to="/login" className="font-bold hover:underline">
+                Login
+              </Link>
+            </p>
+          </div>
+
+          {/* Buttons */}
+          <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center">
+            <button
+              type="button"
+              className="w-full sm:w-1/3 h-12 text-lg ring-1 ring-black hover:bg-gray-100 transition"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              className="w-full sm:w-1/3 h-12 text-lg bg-black text-white hover:bg-gray-800 transition"
+            >
+              Sign Up
+            </button>
+          </div>
+
         </div>
       </div>
     </form>
